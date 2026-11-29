@@ -2994,6 +2994,560 @@
     main [id] {
       scroll-margin-top: 150px;
     }
+
+    /* ═══════════════════════════════════════════════════════
+       CV SUBMISSION MODAL
+       ═══════════════════════════════════════════════════════ */
+    .cv-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: rgba(26, 26, 46, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.32s ease, visibility 0.32s ease;
+    }
+    .cv-modal-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .cv-modal {
+      background: var(--c-white);
+      border-radius: 12px;
+      width: 100%;
+      max-width: 680px;
+      max-height: calc(100vh - 48px);
+      max-height: calc(100dvh - 48px);
+      overflow-y: auto;
+      box-shadow: 0 32px 80px rgba(26, 26, 46, 0.22), 0 0 0 1px rgba(108, 93, 211, 0.08);
+      transform: translateY(28px) scale(0.97);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+    }
+    .cv-modal-overlay.is-open .cv-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    /* Header */
+    .cv-modal-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--c-white);
+      padding: 28px 32px 20px;
+      border-bottom: 1px solid rgba(108, 93, 211, 0.1);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cv-modal-header-text h3 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--c-dark);
+    }
+    .cv-modal-header-text p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--c-grey);
+      font-weight: 600;
+    }
+    .cv-modal-close {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 999px;
+      border: 1px solid rgba(26, 26, 46, 0.12);
+      background: var(--c-white);
+      color: var(--c-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .cv-modal-close:hover {
+      background: var(--c-purple-bg);
+      border-color: var(--c-purple);
+      color: var(--c-purple);
+      transform: rotate(90deg);
+    }
+    .cv-modal-close svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 2.5;
+    }
+
+    /* Body */
+    .cv-modal-body {
+      padding: 28px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Step indicator */
+    .cv-modal-step-indicator {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cv-modal-step-dot {
+      width: 32px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(108, 93, 211, 0.14);
+      transition: background-color 0.3s ease, width 0.3s ease;
+    }
+    .cv-modal-step-dot.active {
+      background: var(--c-purple);
+      width: 48px;
+    }
+    .cv-modal-step-dot.completed {
+      background: var(--c-green);
+    }
+
+    /* Section labels */
+    .cv-modal-section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--c-purple);
+    }
+    .cv-modal-section-label .cv-step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--c-purple);
+      color: var(--c-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    /* Job selector cards */
+    .cv-jobs-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .cv-job-option {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(108, 93, 211, 0.12);
+      border-radius: 8px;
+      background: var(--c-white);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .cv-job-option:hover {
+      border-color: rgba(108, 93, 211, 0.32);
+      background: var(--c-purple-bg);
+    }
+    .cv-job-option.selected {
+      border-color: var(--c-purple);
+      background: var(--c-purple-bg);
+      box-shadow: 0 0 0 2px rgba(91, 45, 142, 0.14);
+    }
+    .cv-job-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .cv-job-radio {
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(108, 93, 211, 0.3);
+      background: var(--c-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .cv-job-option.selected .cv-job-radio {
+      border-color: var(--c-purple);
+      background: var(--c-purple);
+    }
+    .cv-job-radio::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--c-white);
+      transform: scale(0);
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cv-job-option.selected .cv-job-radio::after {
+      transform: scale(1);
+    }
+    .cv-job-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cv-job-info strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--c-dark);
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+    .cv-job-info span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--c-grey);
+      letter-spacing: 0.01em;
+    }
+    .cv-job-tag {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      background: rgba(0, 137, 123, 0.1);
+      color: var(--c-green);
+    }
+
+    /* Form fields */
+    .cv-form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .cv-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .cv-field.full-width {
+      grid-column: 1 / -1;
+    }
+    .cv-field label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--c-dark);
+      line-height: 1.2;
+    }
+    .cv-field label .required {
+      color: var(--c-purple);
+      margin-left: 2px;
+    }
+    .cv-field input,
+    .cv-field select,
+    .cv-field textarea {
+      padding: 12px 14px;
+      border: 1px solid rgba(26, 26, 46, 0.14);
+      border-radius: 8px;
+      background: var(--c-white);
+      font-family: var(--font-family);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--c-dark);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      outline: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .cv-field input::placeholder,
+    .cv-field textarea::placeholder {
+      color: rgba(26, 26, 46, 0.34);
+      font-weight: 500;
+    }
+    .cv-field input:focus,
+    .cv-field select:focus,
+    .cv-field textarea:focus {
+      border-color: var(--c-purple);
+      box-shadow: 0 0 0 3px rgba(91, 45, 142, 0.1);
+    }
+    .cv-field textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .cv-field select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23757575' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+    .cv-field .field-hint {
+      font-size: 12px;
+      color: var(--c-grey);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .cv-field .field-error {
+      font-size: 12px;
+      color: var(--c-error);
+      font-weight: 700;
+      line-height: 1.4;
+      display: none;
+    }
+    .cv-field.has-error input,
+    .cv-field.has-error select,
+    .cv-field.has-error textarea {
+      border-color: var(--c-error);
+      box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.08);
+    }
+    .cv-field.has-error .field-error {
+      display: block;
+    }
+
+    /* File upload */
+    .cv-file-upload {
+      position: relative;
+      border: 2px dashed rgba(108, 93, 211, 0.22);
+      border-radius: 10px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+      background: rgba(248, 245, 255, 0.4);
+    }
+    .cv-file-upload:hover,
+    .cv-file-upload.drag-over {
+      border-color: var(--c-purple);
+      background: var(--c-purple-bg);
+    }
+    .cv-file-upload input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .cv-file-upload-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: rgba(108, 93, 211, 0.1);
+      color: var(--c-purple);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .cv-file-upload-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .cv-file-upload-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--c-dark);
+      margin-bottom: 4px;
+    }
+    .cv-file-upload-text span {
+      color: var(--c-purple);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .cv-file-upload-hint {
+      font-size: 12px;
+      color: var(--c-grey);
+      font-weight: 500;
+    }
+    .cv-file-preview {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 1px solid rgba(0, 137, 123, 0.2);
+      border-radius: 8px;
+      background: rgba(0, 137, 123, 0.05);
+      margin-top: 10px;
+    }
+    .cv-file-preview.has-file {
+      display: flex;
+    }
+    .cv-file-preview-icon {
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      border-radius: 8px;
+      background: var(--c-green);
+      color: var(--c-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cv-file-preview-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+    .cv-file-preview-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cv-file-preview-info strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--c-dark);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cv-file-preview-info span {
+      font-size: 11px;
+      color: var(--c-grey);
+      font-weight: 600;
+    }
+    .cv-file-remove {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 57, 53, 0.2);
+      background: var(--c-white);
+      color: var(--c-error);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+    .cv-file-remove:hover {
+      background: rgba(229, 57, 53, 0.08);
+    }
+    .cv-file-remove svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* Actions */
+    .cv-modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(108, 93, 211, 0.08);
+    }
+    .cv-modal-actions .btn {
+      min-width: 180px;
+    }
+    .cv-modal-privacy {
+      font-size: 12px;
+      color: var(--c-grey);
+      font-weight: 500;
+      line-height: 1.5;
+      max-width: 320px;
+    }
+    .cv-modal-privacy a {
+      color: var(--c-purple);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Success state */
+    .cv-modal-success {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 48px 32px 56px;
+      gap: 18px;
+    }
+    .cv-modal-success.is-visible {
+      display: flex;
+    }
+    .cv-success-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      background: rgba(0, 137, 123, 0.1);
+      color: var(--c-green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: successPop 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes successPop {
+      0% { transform: scale(0); }
+      60% { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .cv-success-icon svg {
+      width: 32px;
+      height: 32px;
+    }
+    .cv-modal-success h3 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--c-dark);
+    }
+    .cv-modal-success p {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--c-grey);
+      max-width: 420px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .cv-modal {
+        max-width: 100%;
+        border-radius: 14px 14px 0 0;
+        max-height: 92vh;
+        max-height: 92dvh;
+        align-self: flex-end;
+      }
+      .cv-modal-header {
+        padding: 22px 20px 16px;
+      }
+      .cv-modal-body {
+        padding: 20px 20px 28px;
+      }
+      .cv-form-row {
+        grid-template-columns: 1fr;
+      }
+      .cv-modal-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+      .cv-modal-actions .btn {
+        width: 100%;
+        min-width: 0;
+      }
+      .cv-modal-privacy {
+        max-width: none;
+        text-align: center;
+      }
+    }
+
   </style></head> <body> <header class="header" id="header">
 <div class="container header-inner">
 <a class="logo" href="/Stonebridge_Website_New/">
@@ -3410,8 +3964,8 @@
 <h1><span class="hero-title-line"><span class="heading-playfair-word">Careers</span> <span class="heading-playfair-word">at</span></span><span class="hero-title-line">Stonebridge</span><span class="hero-title-line">Join Our Team</span></h1>
 <p class="subtext">Unlock your potential at Stonebridge. We are committed to building an inclusive, dynamic environment where people can grow, perform, and make a meaningful impact.</p>
 <div class="hero-actions">
-<a class="btn btn-primary" data-text="Submit Your CV" href="/Stonebridge_Website_New/careers/vacancies"><span>Submit Your CV</span></a>
-<a class="btn btn-secondary" data-text="Available Opportunities" href="/Stonebridge_Website_New/join-our-team#join__section-available-opportunities"><span>Available Opportunities</span></a>
+<button class="btn btn-primary" data-text="Submit Your CV" type="button" onclick="openCvModal()"><span>Submit Your CV</span></button>
+<a class="btn btn-secondary" data-text="Current Vacancies" href="/Stonebridge_Website_New/join-our-team#join__section-available-opportunities"><span>Current Vacancies</span></a>
 </div>
 <div class="hero-partner-label">Trusted by:</div>
 <div class="hero-partner-logo">
@@ -3481,10 +4035,10 @@
 </article>
 </div>
 </div>
-</section><section aria-label="Available Opportunities" class="opportunities-section library-section" data-content-key="join.section-available-opportunities" data-page-variant="join" data-section-id="12A" data-section-name="Available Opportunities - Open Positions" data-section-type="careers-jobs-grid" data-section-use="Careers recruitment section with open role cards, summaries, and job meta details" data-source-id="section-available-opportunities" id="join__section-available-opportunities">
+</section><section aria-label="Current Vacancies" class="opportunities-section library-section" data-content-key="join.section-available-opportunities" data-page-variant="join" data-section-id="12A" data-section-name="Current Vacancies - Open Positions" data-section-type="careers-jobs-grid" data-section-use="Careers recruitment section with open role cards, summaries, and job meta details" data-source-id="section-available-opportunities" id="join__section-available-opportunities">
 <div class="container">
 <div class="opportunities-board">
-<h3>Available Opportunities</h3>
+<h3>Current Vacancies</h3>
 <div class="jobs-grid">
 <article class="job-card">
 <div class="job-card-head">
@@ -3496,7 +4050,7 @@
 </div>
 <p>Stonebridge is entering a growth phase and we are looking for a driven broker to source, structure, and close commercial finance deals across multiple sectors and products.</p>
 <div class="job-meta"><span><i class="lucide-icon" data-lucide="check"></i> 3+ years in commercial finance</span><span><i class="lucide-icon" data-lucide="check"></i> Strong outbound sales and pipeline conversion track record</span><span><i class="lucide-icon" data-lucide="check"></i> Proactive self-starter mindset</span></div>
-<a class="btn btn-primary" data-text="Apply Now" href="/Stonebridge_Website_New/careers/vacancies"><span>Apply Now</span></a>
+<button class="btn btn-primary" data-text="Apply Now" type="button" onclick="openCvModal('Senior Business Finance Broker')"><span>Apply Now</span></button>
 </article>
 <article class="job-card">
 <div class="job-card-head">
@@ -3508,7 +4062,7 @@
 </div>
 <p>Help build long-term vendor partnerships and drive consistent deal flow from new and existing introducers in a consultative, growth-focused role.</p>
 <div class="job-meta"><span><i class="lucide-icon" data-lucide="check"></i> 3+ years in B2B finance business development</span><span><i class="lucide-icon" data-lucide="check"></i> Comfortable presenting and managing long-term relationships</span><span><i class="lucide-icon" data-lucide="check"></i> Commercial, consultative approach</span></div>
-<a class="btn btn-primary" data-text="Apply Now" href="/Stonebridge_Website_New/careers/vacancies"><span>Apply Now</span></a>
+<button class="btn btn-primary" data-text="Apply Now" type="button" onclick="openCvModal('Senior Business Development Manager')"><span>Apply Now</span></button>
 </article>
 <article class="job-card">
 <div class="job-card-head">
@@ -3520,7 +4074,7 @@
 </div>
 <p>Lead and scale Stonebridge's marketing function through a key growth phase, with ownership of lead generation, brand position, performance, and team development.</p>
 <div class="job-meta"><span><i class="lucide-icon" data-lucide="check"></i> Senior marketing leadership experience</span><span><i class="lucide-icon" data-lucide="check"></i> Commercial, data-driven mindset</span><span><i class="lucide-icon" data-lucide="check"></i> Financial services experience preferred</span></div>
-<a class="btn btn-primary" data-text="Apply Now" href="/Stonebridge_Website_New/careers/vacancies"><span>Apply Now</span></a>
+<button class="btn btn-primary" data-text="Apply Now" type="button" onclick="openCvModal('Marketing Director')"><span>Apply Now</span></button>
 </article>
 <article class="job-card">
 <div class="job-card-head">
@@ -3532,7 +4086,7 @@
 </div>
 <p>Drive lead generation and improve ROI across paid and digital channels through testing, optimisation, and clear attribution.</p>
 <div class="job-meta"><span><i class="lucide-icon" data-lucide="check"></i> Proven PPC/performance marketing experience</span><span><i class="lucide-icon" data-lucide="check"></i> Google Ads, Meta Ads, and tracking tools</span><span><i class="lucide-icon" data-lucide="check"></i> Results-driven ROI focus</span></div>
-<a class="btn btn-primary" data-text="Apply Now" href="/Stonebridge_Website_New/careers/vacancies"><span>Apply Now</span></a>
+<button class="btn btn-primary" data-text="Apply Now" type="button" onclick="openCvModal('Performance Marketing Manager')"><span>Apply Now</span></button>
 </article>
 <article class="job-card">
 <div class="job-card-head">
@@ -3544,7 +4098,7 @@
 </div>
 <p>Own CRM strategy, automation workflows, and lead nurturing to improve conversion quality and marketing-to-sales performance.</p>
 <div class="job-meta"><span><i class="lucide-icon" data-lucide="check"></i> Strong hands-on HubSpot expertise</span><span><i class="lucide-icon" data-lucide="check"></i> Workflow, automation, and reporting experience</span><span><i class="lucide-icon" data-lucide="check"></i> B2B or financial services background preferred</span></div>
-<a class="btn btn-primary" data-text="Apply Now" href="/Stonebridge_Website_New/careers/vacancies"><span>Apply Now</span></a>
+<button class="btn btn-primary" data-text="Apply Now" type="button" onclick="openCvModal('HubSpot CRM Specialist')"><span>Apply Now</span></button>
 </article>
 <article class="job-card">
 <div class="job-card-head">
@@ -3556,7 +4110,7 @@
 </div>
 <p>Develop and deliver high-performing campaigns that support lead generation while strengthening brand position and message consistency.</p>
 <div class="job-meta"><span><i class="lucide-icon" data-lucide="check"></i> Strong content creation capability</span><span><i class="lucide-icon" data-lucide="check"></i> Brand and tone of voice management experience</span><span><i class="lucide-icon" data-lucide="check"></i> B2B or financial services experience preferred</span></div>
-<a class="btn btn-primary" data-text="Apply Now" href="/Stonebridge_Website_New/careers/vacancies"><span>Apply Now</span></a>
+<button class="btn btn-primary" data-text="Apply Now" type="button" onclick="openCvModal('Brand and Campaign Manager')"><span>Apply Now</span></button>
 </article>
 </div>
 </div>
@@ -4122,4 +4676,454 @@ document.addEventListener('DOMContentLoaded', function() {
           window.lucide.createIcons();
         }
       });
-    </script> </body> </html>
+    </script> <!-- ── CV APPLICATION MODAL ───────────────────────── -->
+<div aria-hidden="true" aria-labelledby="cvModalTitle" aria-modal="true" class="cv-modal-overlay" id="cvModalOverlay" role="dialog">
+  <div class="cv-modal" role="document">
+    
+    <!-- Modal Header -->
+    <div class="cv-modal-header">
+      <div class="cv-modal-header-text">
+        <h3 id="cvModalTitle">Submit Your CV</h3>
+        <p>Apply for open opportunities at Stonebridge or submit an open application.</p>
+      </div>
+      <button aria-label="Close modal" class="cv-modal-close" onclick="closeCvModal()" type="button">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+      </button>
+    </div>
+
+    <!-- Modal Form Body -->
+    <form class="cv-modal-body" id="cvApplicationForm" novalidate onsubmit="handleCvSubmit(event)">
+      
+      <!-- Step 1: Role Selection -->
+      <div class="cv-modal-step" id="cvStepRole">
+        <div class="cv-modal-section-label">
+          <span class="cv-step-num">1</span>
+          <span>Select Desired Position</span>
+        </div>
+        <div aria-label="Current Job Openings" class="cv-jobs-list" role="radiogroup">
+          
+          <label class="cv-job-option" data-job="Senior Business Finance Broker">
+            <input checked name="selected_job" required type="radio" value="Senior Business Finance Broker"/>
+            <span aria-hidden="true" class="cv-job-radio"></span>
+            <div class="cv-job-info">
+              <strong>Senior Business Finance Broker</strong>
+              <span>Hybrid / £30,000 - £40,000</span>
+            </div>
+            <span class="cv-job-tag">Brokerage</span>
+          </label>
+
+          <label class="cv-job-option" data-job="Senior Business Development Manager">
+            <input name="selected_job" type="radio" value="Senior Business Development Manager"/>
+            <span aria-hidden="true" class="cv-job-radio"></span>
+            <div class="cv-job-info">
+              <strong>Senior Business Development Manager</strong>
+              <span>Hybrid / £30,000 - £40,000</span>
+            </div>
+            <span class="cv-job-tag">Partnerships</span>
+          </label>
+
+          <label class="cv-job-option" data-job="Marketing Director">
+            <input name="selected_job" type="radio" value="Marketing Director"/>
+            <span aria-hidden="true" class="cv-job-radio"></span>
+            <div class="cv-job-info">
+              <strong>Marketing Director</strong>
+              <span>Hybrid / £70,000</span>
+            </div>
+            <span class="cv-job-tag">Leadership</span>
+          </label>
+
+          <label class="cv-job-option" data-job="Performance Marketing Manager">
+            <input name="selected_job" type="radio" value="Performance Marketing Manager"/>
+            <span aria-hidden="true" class="cv-job-radio"></span>
+            <div class="cv-job-info">
+              <strong>Performance Marketing Manager</strong>
+              <span>Hybrid / £40,000</span>
+            </div>
+            <span class="cv-job-tag">Marketing</span>
+          </label>
+
+          <label class="cv-job-option" data-job="HubSpot CRM Specialist">
+            <input name="selected_job" type="radio" value="HubSpot CRM Specialist"/>
+            <span aria-hidden="true" class="cv-job-radio"></span>
+            <div class="cv-job-info">
+              <strong>HubSpot CRM Specialist</strong>
+              <span>Hybrid / £40,000</span>
+            </div>
+            <span class="cv-job-tag">Operations</span>
+          </label>
+
+          <label class="cv-job-option" data-job="Brand and Campaign Manager">
+            <input name="selected_job" type="radio" value="Brand and Campaign Manager"/>
+            <span aria-hidden="true" class="cv-job-radio"></span>
+            <div class="cv-job-info">
+              <strong>Brand and Campaign Manager</strong>
+              <span>Hybrid / £35,000</span>
+            </div>
+            <span class="cv-job-tag">Brand</span>
+          </label>
+
+          <label class="cv-job-option" data-job="General / Speculative Application">
+            <input name="selected_job" type="radio" value="General / Speculative Application"/>
+            <span aria-hidden="true" class="cv-job-radio"></span>
+            <div class="cv-job-info">
+              <strong>General / Speculative Application</strong>
+              <span>Flexible / Open to opportunities across Stonebridge</span>
+            </div>
+            <span class="cv-job-tag">Open Role</span>
+          </label>
+
+        </div>
+      </div>
+
+      <!-- Step 2: Personal Information -->
+      <div class="cv-modal-step" id="cvStepInfo">
+        <div class="cv-modal-section-label">
+          <span class="cv-step-num">2</span>
+          <span>Your Information</span>
+        </div>
+        <div class="cv-form-row">
+          <div class="cv-field">
+            <label for="cv-first-name">First Name <span class="required">*</span></label>
+            <input autocomplete="given-name" id="cv-first-name" name="first_name" placeholder="e.g. Alex" required type="text"/>
+            <span class="field-error">Please enter your first name</span>
+          </div>
+          <div class="cv-field">
+            <label for="cv-last-name">Last Name <span class="required">*</span></label>
+            <input autocomplete="family-name" id="cv-last-name" name="last_name" placeholder="e.g. Morgan" required type="text"/>
+            <span class="field-error">Please enter your last name</span>
+          </div>
+        </div>
+        <div class="cv-form-row" style="margin-top: 14px;">
+          <div class="cv-field">
+            <label for="cv-email">Email Address <span class="required">*</span></label>
+            <input autocomplete="email" id="cv-email" name="email" placeholder="e.g. alex.morgan@example.co.uk" required type="email"/>
+            <span class="field-error">Please enter a valid email address</span>
+          </div>
+          <div class="cv-field">
+            <label for="cv-phone">Phone Number <span class="required">*</span></label>
+            <input autocomplete="tel" id="cv-phone" name="phone" placeholder="e.g. 07700 900123" required type="tel"/>
+            <span class="field-error">Please enter your phone number</span>
+          </div>
+        </div>
+        <div class="cv-form-row" style="margin-top: 14px;">
+          <div class="cv-field">
+            <label for="cv-location">Current Location / City</label>
+            <input id="cv-location" name="location" placeholder="e.g. London / Manchester / Remote" type="text"/>
+          </div>
+          <div class="cv-field">
+            <label for="cv-experience">Experience Level</label>
+            <select id="cv-experience" name="experience_level">
+              <option value="Entry Level (0-2 years)">Entry Level (0-2 years)</option>
+              <option selected value="Mid-Level (3-5 years)">Mid-Level (3-5 years)</option>
+              <option value="Senior Level (5+ years)">Senior Level (5+ years)</option>
+              <option value="Leadership / Executive">Leadership / Executive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: CV Upload & Message / Cover Letter -->
+      <div class="cv-modal-step" id="cvStepUpload">
+        <div class="cv-modal-section-label">
+          <span class="cv-step-num">3</span>
+          <span>Upload CV &amp; Message</span>
+        </div>
+        
+        <!-- CV Upload Box -->
+        <div class="cv-field full-width">
+          <label>Attach Your CV / Resume <span class="required">*</span></label>
+          <div class="cv-file-upload" id="cvDropzone">
+            <input accept=".pdf,.doc,.docx" id="cv-file-input" name="cv_file" onchange="handleCvFileChange(this)" type="file"/>
+            <div class="cv-file-upload-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            </div>
+            <div class="cv-file-upload-text">
+              <span>Click to upload</span> or drag and drop your file here
+            </div>
+            <div class="cv-file-upload-hint">Supported formats: PDF, DOC, DOCX (Max 10MB)</div>
+          </div>
+          <span class="field-error" id="cvFileError" style="margin-top:6px;">Please upload your CV before submitting</span>
+          
+          <!-- File Selected Preview -->
+          <div class="cv-file-preview" id="cvFilePreview">
+            <div class="cv-file-preview-icon">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            </div>
+            <div class="cv-file-preview-info">
+              <strong id="cvFileName">document.pdf</strong>
+              <span id="cvFileSize">0 KB</span>
+            </div>
+            <button aria-label="Remove uploaded file" class="cv-file-remove" onclick="removeCvFile()" type="button">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cover Letter / Message -->
+        <div class="cv-field full-width" style="margin-top: 14px;">
+          <label for="cv-message">Cover Note or Message <span class="field-hint">(optional)</span></label>
+          <textarea id="cv-message" name="message" placeholder="Introduce yourself, share what drives you, or highlight relevant experience..."></textarea>
+        </div>
+      </div>
+
+      <!-- Actions & Privacy Reassurance -->
+      <div class="cv-modal-actions">
+        <div class="cv-modal-privacy">
+          Your information is confidential and used exclusively for hiring at Stonebridge.
+        </div>
+        <button class="btn btn-primary" data-text="Submit Application" id="cvSubmitBtn" type="submit">
+          <span>Submit Application</span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- Success View -->
+    <div class="cv-modal-success" id="cvModalSuccess">
+      <div class="cv-success-icon">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></path></svg>
+      </div>
+      <h3>Application Received!</h3>
+      <p id="cvSuccessMessage">Thank you for submitting your CV. Our hiring team will review your application and be in touch shortly.</p>
+      
+      <div style="background: var(--c-purple-bg); border: 1px solid rgba(108, 93, 211, 0.14); border-radius: 8px; padding: 18px 22px; width: 100%; max-width: 480px; text-align: left; font-size: 13.5px; line-height: 1.7; color: var(--c-dark);">
+        <div style="font-weight: 800; margin-bottom: 8px; color: var(--c-purple); font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em;">Application Summary</div>
+        <div><strong>Selected Role:</strong> <span id="summaryJob">-</span></div>
+        <div><strong>Applicant Name:</strong> <span id="summaryName">-</span></div>
+        <div><strong>Contact Email:</strong> <span id="summaryEmail">-</span></div>
+        <div><strong>CV Attached:</strong> <span id="summaryFile">-</span></div>
+      </div>
+
+      <div style="display: flex; gap: 12px; margin-top: 10px; flex-wrap: wrap; justify-content: center;">
+        <button class="btn btn-primary" data-text="Close Window" onclick="closeCvModal()" type="button"><span>Close Window</span></button>
+        <button class="btn btn-secondary" data-text="Submit Another" onclick="resetCvForm()" type="button"><span>Submit Another</span></button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// CV Application Modal Functionality
+(function() {
+  const overlay = document.getElementById('cvModalOverlay');
+  const form = document.getElementById('cvApplicationForm');
+  const successView = document.getElementById('cvModalSuccess');
+  const fileInput = document.getElementById('cv-file-input');
+  const filePreview = document.getElementById('cvFilePreview');
+  const fileNameDisplay = document.getElementById('cvFileName');
+  const fileSizeDisplay = document.getElementById('cvFileSize');
+  const fileError = document.getElementById('cvFileError');
+  const dropzone = document.getElementById('cvDropzone');
+
+  // Open Modal
+  window.openCvModal = function(roleTitle) {
+    if (!overlay) return;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    // If a role was passed, pre-select it
+    if (roleTitle) {
+      const targetRadio = document.querySelector(`input[name="selected_job"][value="${roleTitle}"]`);
+      if (targetRadio) {
+        targetRadio.checked = true;
+      }
+    }
+    updateJobOptionClasses();
+
+    // Reset success view if open again
+    if (form && successView && !form.style.display) {
+      form.style.display = 'flex';
+      successView.classList.remove('is-visible');
+    }
+  };
+
+  // Close Modal
+  window.closeCvModal = function() {
+    if (!overlay) return;
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  // Close when clicking outside modal content
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay) {
+        window.closeCvModal();
+      }
+    });
+  }
+
+  // Close on Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && overlay && overlay.classList.contains('is-open')) {
+      window.closeCvModal();
+    }
+  });
+
+  // Radio button styling toggle
+  function updateJobOptionClasses() {
+    document.querySelectorAll('.cv-job-option').forEach(function(label) {
+      const radio = label.querySelector('input[type="radio"]');
+      if (radio && radio.checked) {
+        label.classList.add('selected');
+      } else {
+        label.classList.remove('selected');
+      }
+    });
+  }
+
+  document.querySelectorAll('input[name="selected_job"]').forEach(function(radio) {
+    radio.addEventListener('change', updateJobOptionClasses);
+  });
+  updateJobOptionClasses();
+
+  // File Upload Handling
+  window.handleCvFileChange = function(input) {
+    if (input.files && input.files[0]) {
+      const file = input.files[0];
+      const validExtensions = ['.pdf', '.doc', '.docx'];
+      const fileExt = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
+      
+      if (!validExtensions.includes(fileExt)) {
+        alert('Please upload a PDF, DOC, or DOCX file.');
+        input.value = '';
+        return;
+      }
+
+      fileNameDisplay.textContent = file.name;
+      const sizeInKb = (file.size / 1024).toFixed(1);
+      fileSizeDisplay.textContent = sizeInKb > 1024 ? (sizeInKb / 1024).toFixed(2) + ' MB' : sizeInKb + ' KB';
+      filePreview.classList.add('has-file');
+      if (fileError) fileError.style.display = 'none';
+      if (dropzone) dropzone.style.display = 'none';
+    }
+  };
+
+  window.removeCvFile = function() {
+    if (fileInput) fileInput.value = '';
+    if (filePreview) filePreview.classList.remove('has-file');
+    if (dropzone) dropzone.style.display = 'block';
+  };
+
+  // Drag and drop events
+  if (dropzone) {
+    ['dragenter', 'dragover'].forEach(function(eventName) {
+      dropzone.addEventListener(eventName, function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.add('drag-over');
+      }, false);
+    });
+
+    ['dragleave', 'drop'].forEach(function(eventName) {
+      dropzone.addEventListener(eventName, function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropzone.classList.remove('drag-over');
+      }, false);
+    });
+
+    dropzone.addEventListener('drop', function(e) {
+      const dt = e.dataTransfer;
+      const files = dt.files;
+      if (files && files.length > 0) {
+        fileInput.files = files;
+        window.handleCvFileChange(fileInput);
+      }
+    }, false);
+  }
+
+  // Form submission handler
+  window.handleCvSubmit = function(e) {
+    e.preventDefault();
+    let isValid = true;
+
+    // Validate text inputs
+    const firstName = document.getElementById('cv-first-name');
+    const lastName = document.getElementById('cv-last-name');
+    const email = document.getElementById('cv-email');
+    const phone = document.getElementById('cv-phone');
+
+    [firstName, lastName, email, phone].forEach(function(field) {
+      if (!field) return;
+      const parent = field.closest('.cv-field');
+      if (!field.value.trim()) {
+        if (parent) parent.classList.add('has-error');
+        isValid = false;
+      } else {
+        if (parent) parent.classList.remove('has-error');
+      }
+    });
+
+    // Email format validation
+    if (email && email.value.trim()) {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const parent = email.closest('.cv-field');
+      if (!emailPattern.test(email.value.trim())) {
+        if (parent) parent.classList.add('has-error');
+        isValid = false;
+      }
+    }
+
+    // File validation
+    if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+      if (fileError) fileError.style.display = 'block';
+      isValid = false;
+    } else {
+      if (fileError) fileError.style.display = 'none';
+    }
+
+    if (!isValid) return;
+
+    // Simulate submission
+    const submitBtn = document.getElementById('cvSubmitBtn');
+    const originalText = submitBtn ? submitBtn.querySelector('span').textContent : 'Submit Application';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.querySelector('span').textContent = 'Submitting Application...';
+    }
+
+    setTimeout(function() {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.querySelector('span').textContent = originalText;
+      }
+
+      // Populate summary
+      const selectedJob = document.querySelector('input[name="selected_job"]:checked');
+      const jobTitle = selectedJob ? selectedJob.value : 'General Application';
+      const fullName = (firstName.value.trim() + ' ' + lastName.value.trim()).trim();
+      const userEmail = email.value.trim();
+      const uploadedName = fileInput.files[0] ? fileInput.files[0].name : 'CV Uploaded';
+
+      document.getElementById('summaryJob').textContent = jobTitle;
+      document.getElementById('summaryName').textContent = fullName;
+      document.getElementById('summaryEmail').textContent = userEmail;
+      document.getElementById('summaryFile').textContent = uploadedName;
+      document.getElementById('cvSuccessMessage').textContent = 'Thank you, ' + firstName.value.trim() + '! Your application for "' + jobTitle + '" has been received. Our hiring team will review your CV and be in touch at ' + userEmail + '.';
+
+      // Switch to success view
+      if (form) form.style.display = 'none';
+      if (successView) successView.classList.add('is-visible');
+    }, 700);
+  };
+
+  window.resetCvForm = function() {
+    if (form) {
+      form.reset();
+      window.removeCvFile();
+      document.querySelectorAll('.cv-field.has-error').forEach(function(el) { el.classList.remove('has-error'); });
+      if (fileError) fileError.style.display = 'none';
+      updateJobOptionClasses();
+      form.style.display = 'flex';
+    }
+    if (successView) {
+      successView.classList.remove('is-visible');
+    }
+  };
+})();
+</script>
+</body> </html>
