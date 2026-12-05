@@ -295,9 +295,25 @@
         width: 100% !important;
         margin: 0 auto !important;
         border-radius: 16px !important;
-        background-position: center center !important;
-        padding: 48px 16px 110px !important;
+        background-color: #ffffff !important;
+        background-size: 0 0 !important;
+        padding: 0 !important;
         min-height: auto !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08) !important;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+      }
+      .hero.hero-fullbleed::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: clamp(220px, 56vw, 300px);
+        background-image: inherit !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        border-radius: 16px 16px 0 0;
       }
       .hero-fullbleed-content {
         text-align: center !important;
@@ -305,20 +321,24 @@
         flex-direction: column;
         align-items: center;
         margin: 0 auto;
-        padding: 28px 20px !important;
+        padding: 24px 20px 16px !important;
         width: 100%;
         max-width: 100%;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
       }
       .hero-fullbleed-title, .hero-fullbleed-subtext {
         text-align: center !important;
       }
       .hero-fullbleed-trust {
-        position: absolute !important;
-        bottom: 32px !important;
+        position: relative !important;
+        bottom: auto !important;
         right: auto !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
-        margin: 0 !important;
+        left: auto !important;
+        transform: none !important;
+        margin: 0 auto 24px !important;
       }
       .hero-fullbleed-actions {
         width: 100%;
@@ -4716,10 +4736,6 @@
 </div>
 <button class="btn btn-primary contact-send" data-text="Send Message" type="button"><span>Send Message</span></button>
 </form>
-</div>
-<div aria-label="Stonebridge office map" class="contact-map">
-<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=United%20Kingdom&amp;output=embed" title="Stonebridge Business Finance location map">
-</iframe>
 </div>
 </div>
 </section>

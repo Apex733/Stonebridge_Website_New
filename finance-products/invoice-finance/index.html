@@ -161,75 +161,74 @@
     .btn-secondary { background-color: var(--c-green) !important; color: var(--c-white) !important; border: 2px solid transparent !important; }
     .btn-secondary:hover { background-color: var(--c-green-light) !important; }
     
+    .hero-outer-container {
+      padding-top: 96px;
+      padding-bottom: 24px;
+    }
+    @media (max-width: 768px) {
+      .hero-outer-container {
+        padding-top: 84px;
+        padding-bottom: 16px;
+      }
+    }
     .hero.hero-fullbleed {
       position: relative;
-      margin-top: 72px !important;
-      min-height: calc(100vh - 80px);
-      min-height: calc(100svh - 80px);
+      margin: 0 auto !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: clamp(500px, 72vh, 660px) !important;
       display: flex !important;
       align-items: center !important;
-      justify-content: center !important;
-      padding: clamp(52px, 7vw, 88px) 0 !important;
-      background: var(--c-white) !important;
-      border-bottom: 1px solid rgba(108,93,211,0.12);
-      overflow: hidden;
+      justify-content: flex-start !important;
+      padding: clamp(48px, 6vw, 84px) clamp(28px, 5vw, 64px) !important;
+      background-image: url('https://images.pexels.com/photos/3758123/pexels-photo-3758123.jpeg?auto=compress&cs=tinysrgb&w=1920') !important;
+      background-position: center right !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+      border-radius: 20px !important;
+      overflow: hidden !important;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08) !important;
     }
     .hero-bg-overlay {
-      display: none;
-    }
-    .invoice-finance-hero-layout {
-      position: relative;
-      z-index: 5;
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(360px, 1.1fr);
-      gap: clamp(28px, 5vw, 64px);
-      align-items: center;
-      width: 100%;
+      position: absolute;
+      inset: 0;
+      background: none !important;
+      display: none !important;
+      z-index: 1;
     }
     .hero-fullbleed-content {
-      max-width: 640px;
+      max-width: 620px;
       position: relative;
       z-index: 5;
       text-align: left;
-      transform: none;
-      padding: 0;
-      background: transparent;
-      border: 0;
-      border-radius: 0;
-      box-shadow: none;
+      background: #ffffff !important;
+      padding: clamp(32px, 4.5vw, 48px) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12) !important;
+      border: 1px solid rgba(0, 0, 0, 0.06);
     }
     .hero-fullbleed-title {
-      font-size: clamp(38px, 4.8vw, 64px) !important;
-      line-height: 1.08 !important;
+      font-size: clamp(34px, 4.2vw, 56px) !important;
+      line-height: 1.1 !important;
       font-weight: 800 !important;
       color: var(--c-dark) !important;
-      margin-top: 0;
-      margin-bottom: 20px;
-      letter-spacing: 0;
+      margin-top: 0 !important;
+      margin-bottom: 18px !important;
+      letter-spacing: -0.02em;
     }
     .hero-fullbleed-subtext {
-      font-size: clamp(16px, 1.8vw, 20px) !important;
+      font-size: clamp(15px, 1.6vw, 18px) !important;
       line-height: 1.55 !important;
-      color: rgba(26, 26, 46, 0.78) !important;
-      margin-bottom: 28px;
+      color: #4A4A68 !important;
+      margin-bottom: 28px !important;
       max-width: 580px;
     }
-    .hero-fullbleed-actions .btn-primary {
-      background-color: var(--c-purple) !important;
-      color: var(--c-white) !important;
-      border: none !important;
-    }
-    .hero-fullbleed-actions .btn-primary:hover {
-      background-color: var(--c-purple-dark) !important;
-      color: var(--c-white) !important;
-    }
-
     .hero-fullbleed-actions {
       display: flex;
       align-items: center;
       gap: 16px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 0 !important;
     }
     .btn-green-hero {
       background-color: var(--c-green) !important;
@@ -268,18 +267,20 @@
       background-color: rgba(255, 255, 255, 0.15) !important;
     }
     .hero-fullbleed-trust {
-      position: relative;
+      position: absolute;
+      bottom: 36px;
+      right: 36px;
       z-index: 10;
       display: flex;
       align-items: center;
       gap: 12px;
-      align-self: flex-start;
-      background: var(--c-dark);
+      background: rgba(26, 26, 46, 0.75) !important;
       padding: 10px 18px;
-      border-radius: 8px;
-      border: 1px solid rgba(26,26,46,0.12);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       width: max-content;
-      max-width: 100%;
+      max-width: 90vw;
     }
     .hero-trust-label {
       color: rgba(255, 255, 255, 0.9);
@@ -287,35 +288,30 @@
       font-weight: 700;
       letter-spacing: 0.02em;
     }
-    .invoice-finance-hero-media {
-      position: relative;
-      width: 100%;
-      max-width: 650px;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
-      border-radius: 20px !important;
-      border: 4px solid var(--c-purple) !important;
-      background: var(--c-purple-bg);
-      box-shadow: 0 16px 36px rgba(91, 45, 142, 0.12);
-      justify-self: center;
-    }
-    .invoice-finance-hero-media img {
-      width: 100%;
-      height: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      display: block;
-      border-radius: 16px !important;
-    }
-    .invoice-finance-hero-media::after {
-      display: none !important;
-    }
     @media (max-width: 768px) {
       .hero.hero-fullbleed {
-        padding: 36px 0 !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        border-radius: 16px !important;
+        background-color: #ffffff !important;
+        background-size: 0 0 !important;
+        padding: 0 !important;
+        min-height: auto !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08) !important;
+        border: 1px solid rgba(0, 0, 0, 0.06);
       }
-      .invoice-finance-hero-layout {
-        grid-template-columns: 1fr;
+      .hero.hero-fullbleed::before {
+        content: "";
+        display: block;
+        width: 100%;
+        height: clamp(220px, 56vw, 300px);
+        background-image: inherit !important;
+        background-size: cover !important;
+        background-position: center center !important;
+        background-repeat: no-repeat !important;
+        border-radius: 16px 16px 0 0;
       }
       .hero-fullbleed-content {
         text-align: center !important;
@@ -323,7 +319,13 @@
         flex-direction: column;
         align-items: center;
         margin: 0 auto;
-        padding: 0;
+        padding: 24px 20px 16px !important;
+        width: 100%;
+        max-width: 100%;
+        background: #ffffff !important;
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
       }
       .hero-fullbleed-title, .hero-fullbleed-subtext {
         text-align: center !important;
@@ -334,8 +336,7 @@
         right: auto !important;
         left: auto !important;
         transform: none !important;
-        margin: 0 !important;
-        align-self: center;
+        margin: 0 auto 24px !important;
       }
       .hero-fullbleed-actions {
         width: 100%;
@@ -345,13 +346,6 @@
       .hero-fullbleed-actions .btn {
         width: 100%;
         justify-content: center;
-      }
-      .invoice-finance-hero-media {
-        min-height: unset !important;
-        max-width: min(100%, 450px);
-        aspect-ratio: 1 / 1 !important;
-        border-radius: 0 !important;
-        margin: 0 auto;
       }
     }
     .hero-rating-pill {
@@ -908,10 +902,11 @@
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 16px;
-      align-items: start;
+      align-items: stretch;
     }
     /* Left panel - dark purple */
     .cdp-left {
+      height: 100%;
       background: var(--c-purple);
       border-radius: 24px;
       padding: clamp(26px, 3vw, 40px);
@@ -990,6 +985,7 @@
     }
     /* Right panel - light teal */
     .cdp-right {
+      height: 100%;
       background: #e7f4f2;
       border-radius: 24px;
       padding: clamp(28px, 3.5vw, 48px);
@@ -3569,87 +3565,110 @@
     }
 
     /* Geometric CTA Strip */
-    #invoice-finance__section-benefits .grow-benefits-cta {
+
+
+
+    .grow-benefits-cta {
       position: relative;
       overflow: hidden;
-      margin-top: 8px;
-      padding: clamp(36px, 5vw, 56px) clamp(24px, 4vw, 48px);
-      border-radius: 28px;
-      background: #1a1a2e;
-      color: var(--c-white);
-      box-shadow: 0 16px 44px rgba(26,26,46,0.16);
+      margin-top: 4px;
+      padding: clamp(40px, 5vw, 60px) clamp(24px, 4vw, 48px) !important;
+      min-height: 380px;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      border: 1px solid rgba(0,0,0,0.06) !important;
+      border-radius: 20px !important;
+      background-image: url('/Stonebridge_Website_New/img/why-simple-application.jpg') !important;
+      background-position: center right !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08) !important;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(circle at 10% 20%, rgba(91,45,142,0.45) 0%, transparent 40%),
-                        radial-gradient(circle at 90% 80%, rgba(0,137,123,0.38) 0%, transparent 45%);
-      pointer-events: none;
+
+    .grow-benefits-cta::before,
+    .grow-benefits-cta::after {
+      display: none !important;
+      background: none !important;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta-copy {
+
+    .grow-benefits-cta-copy {
       position: relative;
-      z-index: 2;
-      max-width: 680px;
-      margin: 0 auto;
-      text-align: center;
+      z-index: 5;
+      max-width: 620px;
+      margin: 0 !important;
+      text-align: left !important;
+      background: #ffffff !important;
+      padding: clamp(32px, 4.5vw, 44px) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12) !important;
+      border: 1px solid rgba(0, 0, 0, 0.06);
     }
-    #invoice-finance__section-benefits .grow-benefits-cta-kicker {
+
+    .grow-benefits-cta-kicker {
       display: inline-flex;
       align-items: center;
       min-height: 28px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       padding: 4px 14px;
       border-radius: 999px;
-      background: rgba(91,45,142,0.4);
-      border: 1px solid rgba(255,255,255,0.2);
-      color: #ffffff;
+      background: var(--c-purple-bg) !important;
+      color: var(--c-purple) !important;
+      border: 1px solid rgba(91, 45, 142, 0.18) !important;
       font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-weight: 900;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta h3 {
+
+    .grow-benefits-cta h3 {
       margin: 0 0 12px;
-      color: #ffffff;
-      font-size: clamp(26px, 3.2vw, 38px);
+      color: var(--c-dark) !important;
+      font-size: clamp(26px, 3vw, 38px);
       line-height: 1.15;
-      font-weight: 900;
+      font-weight: 800;
+      letter-spacing: -0.01em;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta p {
-      max-width: 620px;
-      margin: 0 auto;
-      color: rgba(255,255,255,0.85);
+
+    .grow-benefits-cta p {
+      max-width: 580px;
+      margin: 0 !important;
+      color: #4A4A68 !important;
       font-size: 16px;
-      line-height: 1.65;
-      font-weight: 450;
+      line-height: 1.6;
+      font-weight: 500;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta-actions {
+
+    .grow-benefits-cta-actions {
       position: relative;
       z-index: 2;
       display: flex;
-      margin-top: 28px;
+      margin-top: 24px;
       gap: 12px;
-      justify-content: center;
+      flex-wrap: wrap;
+      justify-content: flex-start !important;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta-primary {
-      background: var(--c-green) !important;
+
+    .grow-benefits-cta-primary {
+      background: var(--c-purple) !important;
       color: var(--c-white) !important;
-      font-weight: 700 !important;
-      padding: 14px 34px !important;
-      border-radius: 999px !important;
-      border: 1px solid transparent !important;
-      box-shadow: 0 6px 20px rgba(0,137,123,0.35) !important;
-      transition: all 0.25s ease !important;
+      border-radius: var(--radius-btn) !important;
+      border: none !important;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta-primary span,
-    #invoice-finance__section-benefits .grow-benefits-cta-primary::after {
+
+    .grow-benefits-cta-primary span,
+    .grow-benefits-cta-primary::after {
       color: var(--c-white) !important;
     }
-    #invoice-finance__section-benefits .grow-benefits-cta-primary:hover {
-      background: #00796B !important;
-      transform: translateY(-2px);
-      box-shadow: 0 10px 26px rgba(0,137,123,0.45) !important;
+
+    .grow-benefits-cta-primary:hover {
+      background: var(--c-purple-dark) !important;
+      color: var(--c-white) !important;
+    }
+
+    .grow-benefits-cta-primary:hover span,
+    .grow-benefits-cta-primary:hover::after {
+      color: var(--c-white) !important;
     }
 
     @media (max-width: 991px) {
@@ -3667,14 +3686,35 @@
         padding: 32px 24px;
         min-height: auto;
       }
-      #invoice-finance__section-benefits .grow-benefits-cta {
-        padding: 36px 20px;
-        border-radius: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .grow-benefits-cta {
+        padding: 28px 16px !important;
+        border-radius: 16px !important;
       }
-      #invoice-finance__section-benefits .grow-benefits-cta-actions .btn {
+
+      .grow-benefits-cta-copy {
         width: 100%;
+        max-width: 100%;
+        padding: 28px 20px !important;
+        text-align: center !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .grow-benefits-cta-actions {
+        width: 100%;
+        justify-content: center !important;
+      }
+
+      .grow-benefits-cta-actions .btn {
+        width: 100%;
+        justify-content: center;
       }
     }
+
 
     .dropdown-menu .menu-label,
     .accordion-content .menu-label {
@@ -4119,10 +4159,11 @@
 <a class="btn btn-primary" data-text="Check Eligibility" href="/Stonebridge_Website_New/check-eligibility"><span>Check Eligibility</span></a>
 <a class="btn btn-secondary" data-text="Apply Now" href="/Stonebridge_Website_New/apply"><span>Apply Now</span></a>
 </div>
-</div> <main> <section aria-label="Hero - Invoice Finance Intro" class="hero library-section hero-fullbleed" data-content-key="invoice-finance.section-hero" data-page-variant="invoice-finance" data-section-id="01" data-section-name="Hero - Fullbleed Overlay Intro" data-section-type="hero" data-section-use="Full-bleed background hero with overlay text and CTAs" data-source-id="section-hero" id="invoice-finance__section-hero">
+</div> <main>
+<div class="container hero-outer-container">
+<section aria-label="Hero - Invoice Finance Intro" class="hero library-section hero-fullbleed" data-content-key="invoice-finance.section-hero" data-page-variant="invoice-finance" data-section-id="01" data-section-name="Hero - Fullbleed Overlay Intro" data-section-type="hero" data-section-use="Full-bleed background hero with overlay text and CTAs" data-source-id="section-hero" id="invoice-finance__section-hero">
 <div class="hero-bg-overlay"></div>
-<div class="container" style="position: relative; z-index: 5; width: 100%; max-width: none; margin: 0; padding: 0 20.4px;">
-<div class="invoice-finance-hero-layout">
+<div class="hero-fullbleed-wrapper" style="position: relative; z-index: 5; width: 100%;">
 <div class="hero-fullbleed-content">
 <h1 class="hero-fullbleed-title">Invoice Finance for UK Businesses</h1>
 <p class="hero-fullbleed-subtext">Turn unpaid invoices into working capital. Stonebridge compares invoice finance options from 100+ UK lenders — helping B2B businesses release cash tied up in outstanding invoices and improve cash flow without taking on traditional debt.</p>
@@ -4130,18 +4171,16 @@
 <a class="btn btn-primary" data-text="Check Eligibility" href="/Stonebridge_Website_New/check-eligibility"><span>Check Eligibility</span></a>
 <a class="btn btn-secondary" data-text="Apply Now" href="/Stonebridge_Website_New/apply"><span>Apply Now</span></a>
 </div>
+</div>
+</div>
 <div class="hero-fullbleed-trust">
 <span class="hero-trust-label">Trusted by:</span>
 <div class="hero-partner-logo" style="background: rgba(255, 255, 255, 0.12); backdrop-filter: blur(8px); margin: 0;">
 <img alt="NACFB logo" src="/Stonebridge_Website_New/img/NACFB_Logo_with_strapline_Inverse_RGB.png"/>
 </div>
 </div>
-</div>
-<div class="invoice-finance-hero-media">
-<img alt="Business owners reviewing finance options" src="https://images.pexels.com/photos/3758123/pexels-photo-3758123.jpeg?auto=compress&cs=tinysrgb&w=900&h=520&fit=crop"/>
-</div>
-</div>
-</div></section><section aria-label="What Stonebridge does for your business" class="team-story-section library-section" data-content-key="invoice-finance.section-team-story" data-page-variant="invoice-finance" data-section-id="12B" data-section-name="Team Story - Success" data-section-type="editorial-image-feature" data-section-use="Editorial product explanation section with feature cards and compact value props" data-source-id="section-team-story" id="invoice-finance__section-team-story">
+</section>
+</div><section aria-label="What Stonebridge does for your business" class="team-story-section library-section" data-content-key="invoice-finance.section-team-story" data-page-variant="invoice-finance" data-section-id="12B" data-section-name="Team Story - Success" data-section-type="editorial-image-feature" data-section-use="Editorial product explanation section with feature cards and compact value props" data-source-id="section-team-story" id="invoice-finance__section-team-story">
 <div class="container">
 <div class="team-story-header">
 <div class="team-story-header-left">
@@ -4721,10 +4760,6 @@
 </div>
 <button class="btn btn-primary contact-send" data-text="Send Message" type="button"><span>Send Message</span></button>
 </form>
-</div>
-<div aria-label="Stonebridge office map" class="contact-map">
-<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=United%20Kingdom&amp;output=embed" title="Stonebridge Business Finance location map">
-</iframe>
 </div>
 </div>
 </section>
