@@ -63,6 +63,10 @@ h2 {
   color: #ffffff !important;
 }
 
+.sector-bespoke-left h2 .heading-playfair-word {
+  color: var(--c-green, #00897B) !important;
+}
+
 p.subtext {
   font-size: var(--body-lg-fs);
   line-height: var(--body-lg-lh);
